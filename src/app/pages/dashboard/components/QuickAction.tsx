@@ -3,6 +3,7 @@
 import { PlusCircle, Printer, SlidersHorizontal, UserPlus } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { useRouter } from 'next/navigation';
 
 interface QuickActionItem {
   title: string;
@@ -16,11 +17,12 @@ interface QuickActionProps {
 }
 
 export default function QuickAction({ actions }: QuickActionProps) {
+  const router = useRouter();
   const defaultActions: QuickActionItem[] = [
     {
       title: 'Timbang Baru',
       icon: PlusCircle,
-      onClick: () => console.log('Timbang Baru'),
+      onClick: () => router.push('/pages/timbangan'),
       variant: 'default',
     },
     {
@@ -32,7 +34,7 @@ export default function QuickAction({ actions }: QuickActionProps) {
     {
       title: 'Kalibrasi',
       icon: SlidersHorizontal,
-      onClick: () => console.log('Kalibrasi'),
+      onClick: () => router.push('/pages/pengaturan?tab=kalibrasi'),
       variant: 'secondary',
     },
     {
